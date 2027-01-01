@@ -219,7 +219,7 @@ sub doppler_shift {
 	$deltat = - $deltat;
 	$count = - $count;
     }
-    $count < 0 and $count += 2 << 48;
+    $count < 0 and $count += 281_474_976_710_656; # 1 << 48, aka 2 ** 48,
     return ( $count / $deltat - 240_000_000 ) / $self->factor_M();
 }
 
@@ -865,7 +865,7 @@ the description of the given method's output.
  $utdf->doppler_count( 123456789 );
 
 When called without an argument, this method is an accessor returning
-the Doppler count. If L</enforce_validity> is true, this method return
+the Doppler count. If L</enforce_validity> is true, this method returns
 C<undef> if L</is_doppler_valid> (bit 1 (from 0) of the
 L</data_validity> attribute) is false.
 

@@ -7,7 +7,7 @@ use lib qw{ inc };
 use My::Module::Test;
 use Astro::UTDF;
 
-plan( tests => 131 );
+plan( tests => 132 );
 
 round_trip( agc => 10000 );
 round_trip( azimuth => '1.00000000', { sprintf => '%.8f' } );
@@ -252,6 +252,27 @@ SKIP: {
 	't not a normal file',
 	'Can not slurp a non-normal file' );
 
+}
+
+{
+    # Rollover of Doppler shift. Thanks to xzsxhcs for the bug report,
+    # the solution, and the demonstration code.
+
+    my $max48 = 2**48 - 1;
+    my $prior = Astro::UTDF->new(
+	measurement_time   => 1_700_000_000,
+	doppler_count      => $max48 - 1000,
+	transmit_frequency => 2_200_000_000,
+    );
+    my $curr = Astro::UTDF->new(
+	measurement_time   => 1_700_000_001,
+	doppler_count      => 240_000_000 - 1001,
+	transmit_frequency => 2_200_000_000,
+	prior_record       => $prior,
+    );
+    returns( $curr, { sprintf => '%.3f' }, doppler_shift => '0.000',
+	'doppler_shift, properly wrapped' );
+    # printf "doppler_shift() = %.3f Hz\n", $curr->doppler_shift();
 }
 
 1;
