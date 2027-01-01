@@ -1,3 +1,10 @@
+0.013_01	2026-12-31	T. R. Wyant
+    Fix doppler_shift() wraparound handling. Thanks to xzsxhcs for
+    finding, diagnosing, reporting, and providing a test case for this
+    problem. All I had to do was a little typing.
+
+    Update LICENSE-GPL to current Gnu GPL 1
+
 0.013		2026-06-03	T. R. Wyant
     Add Haisam Ido's Python version to "SEE ALSO".
 
